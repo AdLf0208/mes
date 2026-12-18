@@ -18,9 +18,10 @@
 # -75 64 75 (25 end-stone-brick / 12 purpur pillar / 31 birch planks /
 # 3 glass pane / 25 purpur slab / 10 purpur block / 2 carpet / 2 cobweb /
 # 1 chest / 1 end rod) with its chest loot parsed, /place structure
-# mes:enderbloom_grove at 196 64 -204 (a void platform: 56 end-stone-brick /
+# mes:enderbloom_grove at 75 64 -75 on the End island (56 end-stone-brick /
 # 8 purpur block / 21 purpur pillar / 1 sea lantern / 4 magenta candle /
-# 1 amethyst block / 4 budding amethyst / 2 end rod / 1 chest) with its chest
+# 1 amethyst block / 4 budding amethyst / 2 end rod / 1 chest; the floor is
+# located with find-block, then counted in a radius-20 cube) with its chest
 # loot parsed, unknown-structure refusal, screenshots.
 # Control leg (same script): an unmodded game (CONTROL_GAME) refuses every id.
 # SELFTEST=structure (or SELFTEST=1, the hosted template form) inverts the
@@ -515,54 +516,60 @@ for item in $ITEMS6; do
 done
 echo "astral_hideaway loot ids within table: $ITEMS6"
 
-echo "== enderbloom_grove leg: place mes:enderbloom_grove in the void at 200 -200 (same run)"
+echo "== enderbloom_grove leg: place mes:enderbloom_grove on the End island at 75 -75 (same run)"
 # `/place structure` derives the start from the position's CHUNK (place.rs:
-# structure_start(structure, pos[0] >> 4, pos[2] >> 4)); the piece centre
-# column is chunkMin + (4, 5) for a 9x12x10 template (max exclusive, integer
-# division truncating). A void column answers the level's minimum Y, so the
-# floor would sit below the world (measured run 50168735390: every other
-# layer at y 0..10, end_stone_bricks=0). One stone block at the centre
-# column makes WORLD_SURFACE_WG 101 there, so the piece lands floor-at-100
-# inside empty chunks and every count must be exact.
-GROVE_PX=200
-GROVE_PZ=-200
-GROVE_AX=$(( ((GROVE_PX >> 4) << 4) + 4 ))
-GROVE_AZ=$(( ((GROVE_PZ >> 4) << 4) + 5 ))
-ctl command "forceload add 184 -216 216 -184" >/dev/null
-ctl command "execute in minecraft:the_end run setblock $GROVE_AX 100 $GROVE_AZ minecraft:stone" >/dev/null
-ctl tp "$GROVE_AX" 102 "$GROVE_AZ" >/dev/null
+# structure_start(structure, pos[0] >> 4, pos[2] >> 4)) and projects it to
+# WORLD_SURFACE_WG of the piece-centre column through the generator's
+# terrain view (structure_terrain.rs LandContext::base_height scans
+# `terrain.block`, i.e. GENERATED terrain: a player-placed block does not
+# move it - measured run 50291603630 on a "void platform": every count 0
+# while the reply named the piece). So this leg places on real island
+# terrain like the others, locates the placed floor with find-block, and
+# counts in a radius-20 cube around it (wide cubes would reach the
+# neighbouring pieces).
+GROVE_PX=75
+GROVE_PZ=-75
+GROVE_CX=$(( ((GROVE_PX >> 4) << 4) + 8 ))
+GROVE_CZ=$(( ((GROVE_PZ >> 4) << 4) + 8 ))
+ctl command "forceload add $((GROVE_CX - 16)) $((GROVE_CZ - 16)) $((GROVE_CX + 16)) $((GROVE_CZ + 16))" >/dev/null
+ctl tp "$GROVE_CX" 90 "$GROVE_CZ" >/dev/null
 ctl wait 40 >/dev/null
 echo "enderbloom_grove viewpoint: $(ctl state | jq -c '.player.position')"
-BEFORE_GESB=$(count64 end_stone_bricks)
-BEFORE_GPB=$(count64 purpur_block)
-BEFORE_GPP=$(count64 purpur_pillar)
-BEFORE_GSL=$(count64 sea_lantern)
-BEFORE_GCA=$(count64 magenta_candle)
-BEFORE_GAM=$(count64 amethyst_block)
-BEFORE_GBU=$(count64 budding_amethyst)
-BEFORE_GER=$(count64 end_rod)
-BEFORE_GCH=$(count64 chest)
-echo "before enderbloom_grove: end_stone_bricks=$BEFORE_GESB purpur_block=$BEFORE_GPB purpur_pillar=$BEFORE_GPP sea_lantern=$BEFORE_GSL magenta_candle=$BEFORE_GCA amethyst_block=$BEFORE_GAM budding_amethyst=$BEFORE_GBU end_rod=$BEFORE_GER chest=$BEFORE_GCH (void: all must be 0)"
+BEFORE_GESB=$(count end_stone_bricks)
+BEFORE_GPB=$(count purpur_block)
+BEFORE_GPP=$(count purpur_pillar)
+BEFORE_GSL=$(count sea_lantern)
+BEFORE_GCA=$(count magenta_candle)
+BEFORE_GAM=$(count amethyst_block)
+BEFORE_GBU=$(count budding_amethyst)
+BEFORE_GER=$(count end_rod)
+BEFORE_GCH=$(count chest)
+echo "before enderbloom_grove: end_stone_bricks=$BEFORE_GESB purpur_block=$BEFORE_GPB purpur_pillar=$BEFORE_GPP sea_lantern=$BEFORE_GSL magenta_candle=$BEFORE_GCA amethyst_block=$BEFORE_GAM budding_amethyst=$BEFORE_GBU end_rod=$BEFORE_GER chest=$BEFORE_GCH (clear island: all must be 0)"
 [ "$BEFORE_GESB" = 0 ] && [ "$BEFORE_GPB" = 0 ] && [ "$BEFORE_GPP" = 0 ] \
     && [ "$BEFORE_GSL" = 0 ] && [ "$BEFORE_GCA" = 0 ] && [ "$BEFORE_GAM" = 0 ] \
     && [ "$BEFORE_GBU" = 0 ] && [ "$BEFORE_GER" = 0 ] && [ "$BEFORE_GCH" = 0 ] \
     || fail "signature blocks already present before enderbloom_grove place (esb=$BEFORE_GESB pb=$BEFORE_GPB pp=$BEFORE_GPP sl=$BEFORE_GSL ca=$BEFORE_GCA am=$BEFORE_GAM bu=$BEFORE_GBU er=$BEFORE_GER ch=$BEFORE_GCH)"
 
-ctl tp "$GROVE_AX" 130 "$GROVE_AZ" >/dev/null # out of the piece volume before it appears
 PLACED7=$(ctl command "place structure mes:enderbloom_grove $GROVE_PX 64 $GROVE_PZ" | chat)
 echo "place reply: $PLACED7"
 ctl wait 40 >/dev/null
-ctl tp "$GROVE_AX" 115 "$GROVE_AZ" >/dev/null
+FLOOR7_JSON=$(ctl find-block end_stone_bricks 64)
+echo "find-block end_stone_bricks (enderbloom_grove): $FLOOR7_JSON"
+FPOS7=$(echo "$FLOOR7_JSON" | jq -r '.nearest[0].pos | join(" ")')
+[ -n "$FPOS7" ] && [ "$FPOS7" != null ] || fail "no enderbloom_grove end_stone_bricks found within 64 of $GROVE_CX 90 $GROVE_CZ (piece not placed on the island?): $FLOOR7_JSON"
+read -r FX7 FY7 FZ7 <<<"$FPOS7"
+echo "enderbloom_grove floor at $FPOS7; ctl block: $(ctl block $FPOS7)"
+ctl tp "$FX7" "$((FY7 + 8))" "$FZ7" >/dev/null
 ctl wait 60 >/dev/null
-GESB=$(count64 end_stone_bricks)
-GPB=$(count64 purpur_block)
-GPP=$(count64 purpur_pillar)
-GSL=$(count64 sea_lantern)
-GCA=$(count64 magenta_candle)
-GAM=$(count64 amethyst_block)
-GBU=$(count64 budding_amethyst)
-GER=$(count64 end_rod)
-GCH=$(count64 chest)
+GESB=$(count20 end_stone_bricks)
+GPB=$(count20 purpur_block)
+GPP=$(count20 purpur_pillar)
+GSL=$(count20 sea_lantern)
+GCA=$(count20 magenta_candle)
+GAM=$(count20 amethyst_block)
+GBU=$(count20 budding_amethyst)
+GER=$(count20 end_rod)
+GCH=$(count20 chest)
 echo "after enderbloom_grove: end_stone_bricks=$GESB purpur_block=$GPB purpur_pillar=$GPP sea_lantern=$GSL magenta_candle=$GCA amethyst_block=$GAM budding_amethyst=$GBU end_rod=$GER chest=$GCH (design: 56 / 8 / 21 / 1 / 4 / 1 / 4 / 2 / 1)"
 
 if [ "$SELFTEST" = structure ]; then
@@ -584,7 +591,7 @@ echo "$PLACED7" | grep -q 'Generated structure "mes:enderbloom_grove"' \
 [ "$GCH" = 1 ] || fail "enderbloom_grove chest=$GCH, design exact 1"
 
 echo "== enderbloom_grove chest readback + loot"
-CHEST7_JSON=$(ctl find-block chest 64)
+CHEST7_JSON=$(ctl find-block chest 20)
 echo "find-block chest (enderbloom_grove): $CHEST7_JSON"
 CPOS7=$(echo "$CHEST7_JSON" | jq -r '.nearest[0].pos | join(" ")')
 [ -n "$CPOS7" ] && [ "$CPOS7" != null ] || fail "no enderbloom_grove chest found after place"
@@ -683,8 +690,8 @@ if [ -f "$SHOT6" ]; then
 else
     echo "SHOT6_MISSING"
 fi
-# And at the enderbloom grove (void platform at 200 100 -200; the grove is 9x12x10).
-ctl command "tp @s 186 120 -214 -45 30" >/dev/null
+# And at the enderbloom grove (End island at 75 -75; the grove is 9x12x10).
+ctl command "tp @s $((GROVE_CX + 12)) 100 $((GROVE_CZ - 12)) 45 35" >/dev/null
 ctl wait 40 >/dev/null
 ctl screenshot "$SHOT7" >/dev/null 2>&1 || echo "screenshot command failed (recorded, not fatal to counts)"
 if [ -f "$SHOT7" ]; then
@@ -762,9 +769,8 @@ REFUSED7=$(ctl command "place structure mes:enderbloom_grove $GROVE_PX 64 $GROVE
 echo "control enderbloom_grove place reply: $REFUSED7"
 echo "$REFUSED7" | grep -q 'There is no structure with type "mes:enderbloom_grove"' \
     || fail "control (no package) did not refuse mes:enderbloom_grove: $REFUSED7"
-ctl command "forceload add 184 -216 216 -184" >/dev/null
-ctl command "execute in minecraft:the_end run setblock $GROVE_AX 100 $GROVE_AZ minecraft:stone" >/dev/null
-ctl tp "$GROVE_AX" 102 "$GROVE_AZ" >/dev/null
+ctl command "forceload add $((GROVE_CX - 16)) $((GROVE_CZ - 16)) $((GROVE_CX + 16)) $((GROVE_CZ + 16))" >/dev/null
+ctl tp "$GROVE_CX" 90 "$GROVE_CZ" >/dev/null
 ctl wait 40 >/dev/null
 CGESB=$(count64 end_stone_bricks)
 CGSL=$(count64 sea_lantern)
