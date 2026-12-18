@@ -526,24 +526,27 @@ echo "== enderbloom_grove leg: place mes:enderbloom_grove on the End island at 7
 # while the reply named the piece). So this leg places on real island
 # terrain like the others, locates the placed floor with find-block, and
 # counts in a radius-20 cube around it (wide cubes would reach the
-# neighbouring pieces).
-GROVE_PX=75
-GROVE_PZ=-75
+# neighbouring pieces). 40 -40 is well inside the main island (the piece
+# centre may sit up to a template width away after the random rotation:
+# measured 50294244927 at 75 -75 put it at radius ~108, a void column, and
+# the piece landed floor -1 at the world bottom, its floor clipped).
+GROVE_PX=40
+GROVE_PZ=-40
 GROVE_CX=$(( ((GROVE_PX >> 4) << 4) + 8 ))
 GROVE_CZ=$(( ((GROVE_PZ >> 4) << 4) + 8 ))
 ctl command "forceload add $((GROVE_CX - 16)) $((GROVE_CZ - 16)) $((GROVE_CX + 16)) $((GROVE_CZ + 16))" >/dev/null
 ctl tp "$GROVE_CX" 90 "$GROVE_CZ" >/dev/null
 ctl wait 40 >/dev/null
 echo "enderbloom_grove viewpoint: $(ctl state | jq -c '.player.position')"
-BEFORE_GESB=$(count end_stone_bricks)
-BEFORE_GPB=$(count purpur_block)
-BEFORE_GPP=$(count purpur_pillar)
-BEFORE_GSL=$(count sea_lantern)
-BEFORE_GCA=$(count magenta_candle)
-BEFORE_GAM=$(count amethyst_block)
-BEFORE_GBU=$(count budding_amethyst)
-BEFORE_GER=$(count end_rod)
-BEFORE_GCH=$(count chest)
+BEFORE_GESB=$(count20 end_stone_bricks)
+BEFORE_GPB=$(count20 purpur_block)
+BEFORE_GPP=$(count20 purpur_pillar)
+BEFORE_GSL=$(count20 sea_lantern)
+BEFORE_GCA=$(count20 magenta_candle)
+BEFORE_GAM=$(count20 amethyst_block)
+BEFORE_GBU=$(count20 budding_amethyst)
+BEFORE_GER=$(count20 end_rod)
+BEFORE_GCH=$(count20 chest)
 echo "before enderbloom_grove: end_stone_bricks=$BEFORE_GESB purpur_block=$BEFORE_GPB purpur_pillar=$BEFORE_GPP sea_lantern=$BEFORE_GSL magenta_candle=$BEFORE_GCA amethyst_block=$BEFORE_GAM budding_amethyst=$BEFORE_GBU end_rod=$BEFORE_GER chest=$BEFORE_GCH (clear island: all must be 0)"
 [ "$BEFORE_GESB" = 0 ] && [ "$BEFORE_GPB" = 0 ] && [ "$BEFORE_GPP" = 0 ] \
     && [ "$BEFORE_GSL" = 0 ] && [ "$BEFORE_GCA" = 0 ] && [ "$BEFORE_GAM" = 0 ] \
@@ -565,6 +568,7 @@ LPOS7=$(echo "$LANTERN7_JSON" | jq -r '.nearest[0].pos | join(" ")')
 [ -n "$LPOS7" ] && [ "$LPOS7" != null ] || fail "no enderbloom_grove sea lantern found within 256 (piece not placed?): $LANTERN7_JSON"
 read -r LX7 LY7 LZ7 <<<"$LPOS7"
 echo "enderbloom_grove sea lantern at $LPOS7; ctl block: $(ctl block $LPOS7)"
+[ "$LY7" -gt 20 ] || fail "enderbloom_grove sea lantern at y=$LY7: the piece landed at the world bottom (its centre column is void, the heightmap answered min_y) - choose a spot well inside the island"
 ctl tp "$LX7" "$((LY7 + 1))" "$LZ7" >/dev/null
 ctl wait 60 >/dev/null
 GESB=$(count20 end_stone_bricks)
