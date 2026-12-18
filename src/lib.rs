@@ -1,10 +1,13 @@
 //! `mes` — Moog's End Structures for Horizon (regenerated subset).
 //!
-//! Slice 1 ships one original, procedurally generated End structure
-//! (`mes:astral_meteorite`); upstream `.nbt` templates are All Rights
-//! Reserved, so no jar byte is carried (see `LICENSE-NOTICE.md` and
-//! `tools/gen_assets.py`). The design census lives in [`runtime`]; the
-//! hooks impl is empty because slice 1 is worldgen data only.
+//! The regenerated subset ships seven original, procedurally generated End
+//! structures (`mes:astral_meteorite`, `mes:enderpin_spikes`,
+//! `mes:ender_spire`, `mes:ruined_pillar`, `mes:enderskog`,
+//! `mes:astral_hideaway`, `mes:enderbloom_grove`); upstream `.nbt`
+//! templates are All Rights Reserved, so
+//! no jar byte is carried (see `LICENSE-NOTICE.md` and `tools/gen_assets.py`).
+//! The design censuses live in [`runtime`]; the hooks impl is empty because
+//! this is worldgen data only.
 
 pub mod runtime;
 

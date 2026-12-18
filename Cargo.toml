@@ -7,7 +7,7 @@
 #
 # Cargo's name and version are not the mod's identity: horizon-mod.toml is.
 name = "mes"
-version = "0.1.0"
+version = "0.1.6"
 edition = "2024"
 license = "LGPL-3.0-only"
 description = "Moog's End Structures for Horizon: End structures carried as 26.3 worldgen data"

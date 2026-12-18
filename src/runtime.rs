@@ -3,12 +3,20 @@
 //! Asset licence (gate, 2026-12-16): upstream `COPYING.md` (tag
 //! `2.1.1-1.21`) LGPL-3.0-licences everything except `.nbt` structure
 //! files, which are All Rights Reserved. This port therefore ships **no
-//! jar-derived bytes**: the one structure below is an original procedural
-//! design (see `tools/gen_assets.py`), and this module pins its exact
-//! block census so any drift fails a unit test.
+//! jar-derived bytes**: the structures below are original procedural
+//! designs (see `tools/gen_assets.py`), and this module pins their exact
+//! block censuses so any drift fails a unit test.
 
-/// The regenerated subset: one structure id.
-pub const STRUCTURES: &[&str] = &["astral_meteorite"];
+/// The regenerated subset: seven structure ids.
+pub const STRUCTURES: &[&str] = &[
+    "astral_meteorite",
+    "enderpin_spikes",
+    "ender_spire",
+    "ruined_pillar",
+    "enderskog",
+    "astral_hideaway",
+    "enderbloom_grove",
+];
 /// Template size `[x, y, z]` of [`design_blocks`].
 pub const TEMPLATE_SIZE: [i32; 3] = [9, 6, 9];
 /// Exact design census.
@@ -17,10 +25,101 @@ pub const DESIGN_CRYING_OBSIDIAN: usize = 9;
 pub const DESIGN_CHESTS: usize = 1;
 /// Loot table the chest names.
 pub const LOOT_TABLE: &str = "mes:astral_meteorite_treasure";
+/// Template size `[x, y, z]` of [`enderskog_blocks`].
+pub const ENDERSKOG_TEMPLATE_SIZE: [i32; 3] = [10, 8, 10];
+/// Exact enderskog design census.
+pub const DESIGN_SKOG_END_STONE_BRICKS: usize = 49;
+pub const DESIGN_SKOG_PURPUR_BLOCK: usize = 24;
+pub const DESIGN_SKOG_PURPUR_PILLAR: usize = 8;
+pub const DESIGN_BUDDING_AMETHYST: usize = 2;
+pub const DESIGN_AMETHYST_BLOCK: usize = 4;
+pub const DESIGN_MAGENTA_CANDLE: usize = 4;
+pub const DESIGN_ENDERSKOG_CHESTS: usize = 1;
+/// Loot table the enderskog chest names.
+pub const ENDERSKOG_LOOT_TABLE: &str = "mes:enderskog_treasure";
+/// Pool location of the generated enderskog template.
+pub const ENDERSKOG_TEMPLATE_LOC: &str = "mes:enderskog";
+/// Start pool of the generated enderskog structure definition.
+pub const ENDERSKOG_START_POOL: &str = "mes:enderskog_start_pool";
 /// Pool location of the generated template.
 pub const TEMPLATE_LOC: &str = "mes:astral_meteorite";
 /// Start pool of the generated structure definition.
 pub const START_POOL: &str = "mes:astral_meteorite_start_pool";
+/// Template size `[x, y, z]` of [`spikes_blocks`].
+pub const SPIKES_TEMPLATE_SIZE: [i32; 3] = [13, 10, 13];
+/// Exact spikes design census.
+pub const DESIGN_PURPUR_BLOCK: usize = 192;
+pub const DESIGN_PURPUR_PILLAR: usize = 6;
+pub const DESIGN_SPIKES_CHESTS: usize = 1;
+/// Loot table the spikes chest names.
+pub const SPIKES_LOOT_TABLE: &str = "mes:enderpin_spikes_treasure";
+/// Pool location of the generated spikes template.
+pub const SPIKES_TEMPLATE_LOC: &str = "mes:enderpin_spikes";
+/// Start pool of the generated spikes structure definition.
+pub const SPIKES_START_POOL: &str = "mes:enderpin_spikes_start_pool";
+/// Template size `[x, y, z]` of [`spire_blocks`].
+pub const SPIRE_TEMPLATE_SIZE: [i32; 3] = [7, 18, 7];
+/// Exact spire design census.
+pub const DESIGN_END_STONE_BRICKS: usize = 221;
+pub const DESIGN_END_RODS: usize = 4;
+pub const DESIGN_SPIRE_CHESTS: usize = 1;
+/// Loot table the spire chest names.
+pub const SPIRE_LOOT_TABLE: &str = "mes:ender_spire_treasure";
+/// Pool location of the generated spire template.
+pub const SPIRE_TEMPLATE_LOC: &str = "mes:ender_spire";
+/// Start pool of the generated spire structure definition.
+pub const SPIRE_START_POOL: &str = "mes:ender_spire_start_pool";
+/// Template size `[x, y, z]` of [`ruined_pillar_blocks`].
+pub const RUINED_PILLAR_TEMPLATE_SIZE: [i32; 3] = [5, 4, 7];
+/// Exact ruined pillar design census.
+pub const DESIGN_SMOOTH_SANDSTONE: usize = 9;
+pub const DESIGN_RUINED_PURPUR_PILLAR: usize = 5;
+pub const DESIGN_PURPUR_SLAB: usize = 3;
+pub const DESIGN_PURPUR_STAIRS: usize = 2;
+pub const DESIGN_SUSPICIOUS_SAND: usize = 3;
+/// Archaeology loot table the ruined pillar brushable blocks name.
+pub const RUINED_PILLAR_ARCHAEOLOGY: &str = "mes:ruined_pillar_archaeology";
+/// Pool location of the generated ruined pillar template.
+pub const RUINED_PILLAR_TEMPLATE_LOC: &str = "mes:ruined_pillar";
+/// Start pool of the generated ruined pillar structure definition.
+pub const RUINED_PILLAR_START_POOL: &str = "mes:ruined_pillar_start_pool";
+/// Template size `[x, y, z]` of [`astral_hideaway_blocks`].
+pub const ASTRAL_HIDEAWAY_TEMPLATE_SIZE: [i32; 3] = [9, 8, 9];
+/// Exact astral hideaway design census.
+pub const DESIGN_HIDEAWAY_END_STONE_BRICKS: usize = 25;
+pub const DESIGN_HIDEAWAY_PURPUR_PILLAR: usize = 12;
+pub const DESIGN_HIDEAWAY_BIRCH_PLANKS: usize = 31;
+pub const DESIGN_HIDEAWAY_GLASS_PANES: usize = 3;
+pub const DESIGN_HIDEAWAY_PURPUR_SLAB: usize = 25;
+pub const DESIGN_HIDEAWAY_PURPUR_BLOCK: usize = 10;
+pub const DESIGN_HIDEAWAY_CARPET: usize = 2;
+pub const DESIGN_HIDEAWAY_COBWEB: usize = 2;
+pub const DESIGN_HIDEAWAY_CHESTS: usize = 1;
+pub const DESIGN_HIDEAWAY_END_RODS: usize = 1;
+/// Loot table the astral hideaway chest names.
+pub const ASTRAL_HIDEAWAY_LOOT_TABLE: &str = "mes:astral_hideaway_treasure";
+/// Pool location of the generated astral hideaway template.
+pub const ASTRAL_HIDEAWAY_TEMPLATE_LOC: &str = "mes:astral_hideaway";
+/// Start pool of the generated astral hideaway structure definition.
+pub const ASTRAL_HIDEAWAY_START_POOL: &str = "mes:astral_hideaway_start_pool";
+/// Template size `[x, y, z]` of [`enderbloom_grove_blocks`].
+pub const ENDERBLOOM_TEMPLATE_SIZE: [i32; 3] = [9, 12, 10];
+/// Exact enderbloom grove design census.
+pub const DESIGN_BLOOM_ESB: usize = 56;
+pub const DESIGN_BLOOM_PURPUR: usize = 8;
+pub const DESIGN_BLOOM_PILLAR: usize = 21;
+pub const DESIGN_BLOOM_LANTERN: usize = 1;
+pub const DESIGN_BLOOM_CANDLE: usize = 4;
+pub const DESIGN_BLOOM_AMETHYST: usize = 1;
+pub const DESIGN_BLOOM_BUDDING: usize = 4;
+pub const DESIGN_BLOOM_RODS: usize = 2;
+pub const DESIGN_BLOOM_CHESTS: usize = 1;
+/// Loot table the enderbloom grove chest names.
+pub const ENDERBLOOM_LOOT_TABLE: &str = "mes:enderbloom_grove_treasure";
+/// Pool location of the generated enderbloom grove template.
+pub const ENDERBLOOM_TEMPLATE_LOC: &str = "mes:enderbloom_grove";
+/// Start pool of the generated enderbloom grove structure definition.
+pub const ENDERBLOOM_START_POOL: &str = "mes:enderbloom_grove_start_pool";
 
 /// One block of the design.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -28,6 +127,22 @@ pub enum DesignBlock {
     GildedBlackstone,
     CryingObsidian,
     Chest,
+    PurpurBlock,
+    PurpurPillar,
+    EndStoneBrick,
+    EndRod,
+    SmoothSandstone,
+    PurpurSlab,
+    PurpurStairs,
+    SuspiciousSand,
+    AmethystBlock,
+    BuddingAmethyst,
+    MagentaCandle,
+    BirchPlanks,
+    PurpleStainedGlassPane,
+    BrownCarpet,
+    Cobweb,
+    SeaLantern,
 }
 
 impl DesignBlock {
@@ -38,14 +153,279 @@ impl DesignBlock {
             Self::GildedBlackstone => "minecraft:gilded_blackstone",
             Self::CryingObsidian => "minecraft:crying_obsidian",
             Self::Chest => "minecraft:chest",
+            Self::PurpurBlock => "minecraft:purpur_block",
+            Self::PurpurPillar => "minecraft:purpur_pillar",
+            Self::EndStoneBrick => "minecraft:end_stone_bricks",
+            Self::EndRod => "minecraft:end_rod",
+            Self::SmoothSandstone => "minecraft:smooth_sandstone",
+            Self::PurpurSlab => "minecraft:purpur_slab",
+            Self::PurpurStairs => "minecraft:purpur_stairs",
+            Self::SuspiciousSand => "minecraft:suspicious_sand",
+            Self::AmethystBlock => "minecraft:amethyst_block",
+            Self::BuddingAmethyst => "minecraft:budding_amethyst",
+            Self::MagentaCandle => "minecraft:magenta_candle",
+            Self::BirchPlanks => "minecraft:birch_planks",
+            Self::PurpleStainedGlassPane => "minecraft:purple_stained_glass_pane",
+            Self::BrownCarpet => "minecraft:brown_carpet",
+            Self::Cobweb => "minecraft:cobweb",
+            Self::SeaLantern => "minecraft:sea_lantern",
         }
     }
+}
+
+/// The enderskog design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn enderskog_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original Enderskog design (not derived from any jar template): a 7x7
+    // end-stone-brick grove floor with a tall central purpur "spore tree"
+    // (pillar trunk, wide canopy, one crown block) and two smaller trees at
+    // opposite corners, amethyst crystals between them, four candles and one
+    // loot chest.
+    let mut blocks = Vec::new();
+    for x in 2..=8 {
+        for z in 2..=8 {
+            blocks.push(((x, 0, z), DesignBlock::EndStoneBrick));
+        }
+    }
+    for y in 1..=4 {
+        blocks.push(((5, y, 5), DesignBlock::PurpurPillar));
+    }
+    for (x, z) in [(4, 5), (6, 5), (5, 4), (5, 6)] {
+        blocks.push(((x, 4, z), DesignBlock::PurpurBlock));
+    }
+    for x in 4..=6 {
+        for z in 4..=6 {
+            blocks.push(((x, 5, z), DesignBlock::PurpurBlock));
+        }
+    }
+    blocks.push(((5, 6, 5), DesignBlock::PurpurBlock));
+    for (cx, cz) in [(2, 2), (8, 8)] {
+        for y in 1..=2 {
+            blocks.push(((cx, y, cz), DesignBlock::PurpurPillar));
+        }
+        blocks.push(((cx, 3, cz), DesignBlock::PurpurBlock));
+        for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+            blocks.push(((cx + dx, 3, cz + dz), DesignBlock::PurpurBlock));
+        }
+    }
+    for (x, z) in [(3, 5), (7, 5)] {
+        blocks.push(((x, 1, z), DesignBlock::BuddingAmethyst));
+    }
+    for (x, z) in [(4, 4), (6, 4), (4, 6), (6, 6)] {
+        blocks.push(((x, 1, z), DesignBlock::AmethystBlock));
+    }
+    for (x, z) in [(2, 8), (8, 2), (4, 2), (6, 8)] {
+        blocks.push(((x, 1, z), DesignBlock::MagentaCandle));
+    }
+    blocks.push(((5, 1, 2), DesignBlock::Chest));
+    blocks
+}
+
+/// The ruined pillar design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn ruined_pillar_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original ruined-pillar design (not derived from any jar template): a
+    // 3x3 smooth sandstone plinth, a broken purpur pillar standing on it, a
+    // fallen pillar segment, the collapsed cap's slabs and stairs, and three
+    // brushable suspicious sand blocks around the base.
+    let mut blocks = Vec::new();
+    for x in 1..=3 {
+        for z in 2..=4 {
+            blocks.push(((x, 0, z), DesignBlock::SmoothSandstone));
+        }
+    }
+    for y in 1..=3 {
+        blocks.push(((2, y, 3), DesignBlock::PurpurPillar));
+    }
+    blocks.push(((2, 1, 5), DesignBlock::PurpurPillar));
+    blocks.push(((2, 2, 5), DesignBlock::PurpurPillar));
+    for (x, z) in [(1, 2), (3, 2), (1, 4)] {
+        blocks.push(((x, 1, z), DesignBlock::PurpurSlab));
+    }
+    blocks.push(((3, 1, 4), DesignBlock::PurpurStairs));
+    blocks.push(((3, 2, 4), DesignBlock::PurpurStairs));
+    for (x, z) in [(1, 5), (3, 5), (2, 6)] {
+        blocks.push(((x, 1, z), DesignBlock::SuspiciousSand));
+    }
+    blocks
+}
+
+/// The spire design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn spire_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original spire design (not derived from any jar template): a square
+    // tower over a solid 7x7 floor whose shell tapers one half-width every
+    // four layers from 7x7 to a 1x1 tip, four end rods ringing the top and
+    // one loot chest on the tip.
+    let mut blocks = Vec::new();
+    for x in 0..7 {
+        for z in 0..7 {
+            blocks.push(((x, 0, z), DesignBlock::EndStoneBrick));
+        }
+    }
+    for y in 1..16 {
+        let half = (3 - y / 4).max(0);
+        for x in 3 - half..=3 + half {
+            for z in 3 - half..=3 + half {
+                let edge =
+                    half == 0 || x == 3 - half || x == 3 + half || z == 3 - half || z == 3 + half;
+                if edge {
+                    blocks.push(((x, y, z), DesignBlock::EndStoneBrick));
+                }
+            }
+        }
+    }
+    for (x, z) in [(1, 1), (1, 5), (5, 1), (5, 5)] {
+        blocks.push(((x, 16, z), DesignBlock::EndRod));
+    }
+    blocks.push(((3, 16, 3), DesignBlock::Chest));
+    blocks
+}
+
+/// The spikes design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn spikes_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original spikes design (not derived from any jar template): three
+    // square-layer purpur spikes. Each spike is a stack of square layers
+    // whose half-width tapers with height; a half-width of 0 is the single
+    // purpur pillar column at the tip. One loot chest sits on the central
+    // spike's tip.
+    fn spike(
+        blocks: &mut Vec<((i32, i32, i32), DesignBlock)>,
+        cx: i32,
+        cz: i32,
+        half_widths: &[i32],
+    ) {
+        for (y, half) in half_widths.iter().enumerate() {
+            let block = if *half == 0 {
+                DesignBlock::PurpurPillar
+            } else {
+                DesignBlock::PurpurBlock
+            };
+            for x in cx - half..=cx + half {
+                for z in cz - half..=cz + half {
+                    let yy = i32::try_from(y).expect("spike layer index fits i32");
+                    blocks.push(((x, yy, z), block));
+                }
+            }
+        }
+    }
+    let mut blocks = Vec::new();
+    spike(&mut blocks, 6, 6, &[2, 2, 2, 1, 1, 1, 1, 0, 0]);
+    spike(&mut blocks, 2, 10, &[1, 1, 1, 1, 0, 0]);
+    spike(&mut blocks, 10, 2, &[1, 1, 1, 1, 1, 0, 0]);
+    blocks.push(((6, 9, 6), DesignBlock::Chest));
+    blocks
+}
+
+/// The astral hideaway design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn astral_hideaway_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original astral-hideaway design (not derived from any jar template): a
+    // stranded End cottage - a 5x5 end-stone-brick floor, four purpur corner
+    // pillars, birch-plank walls with one doorway and three pane windows, a
+    // stepped purpur roof, and inside a loot chest, two carpets, two cobwebs
+    // and a hanging end-rod lamp.
+    let mut blocks = Vec::new();
+    for x in 2..=6 {
+        for z in 2..=6 {
+            blocks.push(((x, 0, z), DesignBlock::EndStoneBrick));
+        }
+    }
+    for (x, z) in [(2, 2), (6, 2), (2, 6), (6, 6)] {
+        for y in 1..=3 {
+            blocks.push(((x, y, z), DesignBlock::PurpurPillar));
+        }
+    }
+    let mut wall = Vec::new();
+    for x in 3..=5 {
+        wall.push((x, 2));
+        wall.push((x, 6));
+    }
+    for z in 3..=5 {
+        wall.push((2, z));
+        wall.push((6, z));
+    }
+    for y in 1..=3 {
+        for &(x, z) in &wall {
+            if (x, z) == (4, 6) && y <= 2 {
+                continue; // doorway
+            }
+            let pane = y == 2 && matches!((x, z), (4, 2) | (2, 4) | (6, 4));
+            let block = if pane {
+                DesignBlock::PurpleStainedGlassPane
+            } else {
+                DesignBlock::BirchPlanks
+            };
+            blocks.push(((x, y, z), block));
+        }
+    }
+    for x in 2..=6 {
+        for z in 2..=6 {
+            blocks.push(((x, 4, z), DesignBlock::PurpurSlab));
+        }
+    }
+    for x in 3..=5 {
+        for z in 3..=5 {
+            blocks.push(((x, 5, z), DesignBlock::PurpurBlock));
+        }
+    }
+    blocks.push(((4, 6, 4), DesignBlock::PurpurBlock));
+    blocks.push(((5, 1, 5), DesignBlock::Chest));
+    blocks.push(((4, 1, 4), DesignBlock::BrownCarpet));
+    blocks.push(((5, 1, 4), DesignBlock::BrownCarpet));
+    blocks.push(((3, 3, 5), DesignBlock::Cobweb));
+    blocks.push(((5, 3, 3), DesignBlock::Cobweb));
+    blocks.push(((4, 3, 4), DesignBlock::EndRod));
+    blocks
 }
 
 /// Whether `id` is in the regenerated subset. Unknown ids are refused.
 #[must_use]
 pub fn carried_structure(id: &str) -> bool {
     STRUCTURES.contains(&id)
+}
+
+/// The enderbloom grove design blocks as `((x, y, z), block)` in template coordinates.
+#[must_use]
+pub fn enderbloom_grove_blocks() -> Vec<((i32, i32, i32), DesignBlock)> {
+    // Original enderbloom-grove design (not derived from any jar template): a
+    // 7x8 end-stone-brick clearing around one tall central "enderbloom" (purpur
+    // trunk, purpur canopy ring around a sea-lantern core, four magenta candle
+    // blossoms and an amethyst crown with an end-rod spark), four smaller bloom
+    // stalks at the corners (purpur stems tipped with budding amethyst) and one
+    // loot chest on the floor.
+    let mut blocks = Vec::new();
+    for x in 1..=7 {
+        for z in 1..=8 {
+            blocks.push(((x, 0, z), DesignBlock::EndStoneBrick));
+        }
+    }
+    for y in 1..=6 {
+        blocks.push(((4, y, 4), DesignBlock::PurpurPillar));
+    }
+    for x in 3..=5 {
+        for z in 3..=5 {
+            if (x, z) != (4, 4) {
+                blocks.push(((x, 7, z), DesignBlock::PurpurBlock));
+            }
+        }
+    }
+    blocks.push(((4, 7, 4), DesignBlock::SeaLantern));
+    for (x, z) in [(4, 8), (4, 3), (3, 4), (5, 4)] {
+        blocks.push(((x, 8, z), DesignBlock::MagentaCandle));
+    }
+    blocks.push(((4, 9, 4), DesignBlock::AmethystBlock));
+    blocks.push(((4, 10, 4), DesignBlock::EndRod));
+    for (cx, cz, height) in [(2, 2, 3), (6, 2, 4), (2, 7, 3), (6, 7, 5)] {
+        for y in 1..=height {
+            blocks.push(((cx, y, cz), DesignBlock::PurpurPillar));
+        }
+        blocks.push(((cx, height + 1, cz), DesignBlock::BuddingAmethyst));
+    }
+    blocks.push(((2, 5, 2), DesignBlock::EndRod));
+    blocks.push(((4, 1, 7), DesignBlock::Chest));
+    blocks
 }
 
 /// The design blocks as `((x, y, z), block)` in template coordinates.
@@ -83,15 +463,181 @@ mod tests {
     use super::*;
 
     #[test]
-    fn subset_is_exactly_one_structure() {
-        assert_eq!(STRUCTURES, &["astral_meteorite"]);
+    fn ruined_pillar_census_is_exact() {
+        let blocks = ruined_pillar_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(count(DesignBlock::SmoothSandstone), DESIGN_SMOOTH_SANDSTONE);
+        assert_eq!(
+            count(DesignBlock::PurpurPillar),
+            DESIGN_RUINED_PURPUR_PILLAR
+        );
+        assert_eq!(count(DesignBlock::PurpurSlab), DESIGN_PURPUR_SLAB);
+        assert_eq!(count(DesignBlock::PurpurStairs), DESIGN_PURPUR_STAIRS);
+        assert_eq!(count(DesignBlock::SuspiciousSand), DESIGN_SUSPICIOUS_SAND);
+        assert_eq!(blocks.len(), 22, "9 + 5 + 3 + 2 + 3");
+    }
+
+    #[test]
+    fn ruined_pillar_fits_template_and_cells_are_unique() {
+        let blocks = ruined_pillar_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..RUINED_PILLAR_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..RUINED_PILLAR_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..RUINED_PILLAR_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(cells.len(), blocks.len(), "duplicate ruined pillar cell");
+    }
+
+    #[test]
+    fn enderskog_census_is_exact() {
+        let blocks = enderskog_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(
+            count(DesignBlock::EndStoneBrick),
+            DESIGN_SKOG_END_STONE_BRICKS
+        );
+        assert_eq!(count(DesignBlock::PurpurBlock), DESIGN_SKOG_PURPUR_BLOCK);
+        assert_eq!(count(DesignBlock::PurpurPillar), DESIGN_SKOG_PURPUR_PILLAR);
+        assert_eq!(count(DesignBlock::BuddingAmethyst), DESIGN_BUDDING_AMETHYST);
+        assert_eq!(count(DesignBlock::AmethystBlock), DESIGN_AMETHYST_BLOCK);
+        assert_eq!(count(DesignBlock::MagentaCandle), DESIGN_MAGENTA_CANDLE);
+        assert_eq!(count(DesignBlock::Chest), DESIGN_ENDERSKOG_CHESTS);
+        assert_eq!(blocks.len(), 92, "49 + 24 + 8 + 2 + 4 + 4 + 1");
+    }
+
+    #[test]
+    fn subset_is_exactly_seven_structures() {
+        assert_eq!(
+            STRUCTURES,
+            &[
+                "astral_meteorite",
+                "enderpin_spikes",
+                "ender_spire",
+                "ruined_pillar",
+                "enderskog",
+                "astral_hideaway",
+                "enderbloom_grove"
+            ]
+        );
         assert!(carried_structure("astral_meteorite"));
+        assert!(carried_structure("enderpin_spikes"));
+        assert!(carried_structure("ender_spire"));
+        assert!(carried_structure("ruined_pillar"));
+        assert!(carried_structure("enderskog"));
+        assert!(carried_structure("astral_hideaway"));
+        assert!(carried_structure("enderbloom_grove"));
         assert!(!carried_structure("mega_ship"), "not in regenerated subset");
         assert!(
             !carried_structure("mes:astral_meteorite"),
             "ids are bare paths here"
         );
         assert!(!carried_structure("not_a_structure"));
+    }
+
+    #[test]
+    fn enderskog_fits_template_and_cells_are_unique() {
+        let blocks = enderskog_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..ENDERSKOG_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..ENDERSKOG_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..ENDERSKOG_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        assert!(
+            blocks.contains(&((5, 1, 2), DesignBlock::Chest)),
+            "chest on the grove floor"
+        );
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(cells.len(), blocks.len(), "duplicate enderskog design cell");
+    }
+
+    #[test]
+    fn spire_census_is_exact() {
+        let blocks = spire_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(count(DesignBlock::EndStoneBrick), DESIGN_END_STONE_BRICKS);
+        assert_eq!(count(DesignBlock::EndRod), DESIGN_END_RODS);
+        assert_eq!(count(DesignBlock::Chest), DESIGN_SPIRE_CHESTS);
+        assert_eq!(blocks.len(), 226, "221 + 4 + 1");
+    }
+
+    #[test]
+    fn spire_fits_template_and_chest_sits_on_tip() {
+        let blocks = spire_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..SPIRE_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..SPIRE_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..SPIRE_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        assert!(
+            blocks.contains(&((3, 16, 3), DesignBlock::Chest)),
+            "chest on the spire tip"
+        );
+        assert!(
+            blocks.contains(&((3, 15, 3), DesignBlock::EndStoneBrick)),
+            "chest sits on the tapering tip"
+        );
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(cells.len(), blocks.len(), "duplicate spire design cell");
+    }
+
+    #[test]
+    fn spire_ids_are_the_generated_names() {
+        assert_eq!(SPIRE_LOOT_TABLE, "mes:ender_spire_treasure");
+        assert_eq!(SPIRE_TEMPLATE_LOC, "mes:ender_spire");
+        assert_eq!(SPIRE_START_POOL, "mes:ender_spire_start_pool");
+        assert_eq!(
+            DesignBlock::EndStoneBrick.id(),
+            "minecraft:end_stone_bricks"
+        );
+        assert_eq!(DesignBlock::EndRod.id(), "minecraft:end_rod");
+    }
+
+    #[test]
+    fn spikes_census_is_exact() {
+        let blocks = spikes_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(count(DesignBlock::PurpurBlock), DESIGN_PURPUR_BLOCK);
+        assert_eq!(count(DesignBlock::PurpurPillar), DESIGN_PURPUR_PILLAR);
+        assert_eq!(count(DesignBlock::Chest), DESIGN_SPIKES_CHESTS);
+        assert_eq!(blocks.len(), 199, "192 + 6 + 1");
+    }
+
+    #[test]
+    fn spikes_fits_template_and_chest_sits_on_central_tip() {
+        let blocks = spikes_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..SPIKES_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..SPIKES_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..SPIKES_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        assert!(
+            blocks.contains(&((6, 9, 6), DesignBlock::Chest)),
+            "chest on the central spike tip"
+        );
+        assert!(
+            blocks.contains(&((6, 8, 6), DesignBlock::PurpurPillar)),
+            "chest sits on the central pillar tip"
+        );
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(cells.len(), blocks.len(), "duplicate spikes design cell");
+    }
+
+    #[test]
+    fn spikes_ids_are_the_generated_names() {
+        assert_eq!(SPIKES_LOOT_TABLE, "mes:enderpin_spikes_treasure");
+        assert_eq!(SPIKES_TEMPLATE_LOC, "mes:enderpin_spikes");
+        assert_eq!(SPIKES_START_POOL, "mes:enderpin_spikes_start_pool");
+        assert_eq!(DesignBlock::PurpurBlock.id(), "minecraft:purpur_block");
+        assert_eq!(DesignBlock::PurpurPillar.id(), "minecraft:purpur_pillar");
     }
 
     #[test]
@@ -128,6 +674,99 @@ mod tests {
         cells.sort_unstable();
         cells.dedup();
         assert_eq!(cells.len(), blocks.len(), "duplicate design cell");
+    }
+
+    #[test]
+    fn astral_hideaway_census_is_exact() {
+        let blocks = astral_hideaway_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(
+            count(DesignBlock::EndStoneBrick),
+            DESIGN_HIDEAWAY_END_STONE_BRICKS
+        );
+        assert_eq!(
+            count(DesignBlock::PurpurPillar),
+            DESIGN_HIDEAWAY_PURPUR_PILLAR
+        );
+        assert_eq!(
+            count(DesignBlock::BirchPlanks),
+            DESIGN_HIDEAWAY_BIRCH_PLANKS
+        );
+        assert_eq!(
+            count(DesignBlock::PurpleStainedGlassPane),
+            DESIGN_HIDEAWAY_GLASS_PANES
+        );
+        assert_eq!(count(DesignBlock::PurpurSlab), DESIGN_HIDEAWAY_PURPUR_SLAB);
+        assert_eq!(
+            count(DesignBlock::PurpurBlock),
+            DESIGN_HIDEAWAY_PURPUR_BLOCK
+        );
+        assert_eq!(count(DesignBlock::BrownCarpet), DESIGN_HIDEAWAY_CARPET);
+        assert_eq!(count(DesignBlock::Cobweb), DESIGN_HIDEAWAY_COBWEB);
+        assert_eq!(count(DesignBlock::Chest), DESIGN_HIDEAWAY_CHESTS);
+        assert_eq!(count(DesignBlock::EndRod), DESIGN_HIDEAWAY_END_RODS);
+        assert_eq!(
+            blocks.len(),
+            112,
+            "25 + 12 + 31 + 3 + 25 + 10 + 2 + 2 + 1 + 1"
+        );
+    }
+
+    #[test]
+    fn astral_hideaway_fits_template_and_cells_are_unique() {
+        let blocks = astral_hideaway_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..ASTRAL_HIDEAWAY_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..ASTRAL_HIDEAWAY_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..ASTRAL_HIDEAWAY_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        assert!(
+            blocks.contains(&((5, 1, 5), DesignBlock::Chest)),
+            "chest inside the hideaway"
+        );
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(
+            cells.len(),
+            blocks.len(),
+            "duplicate astral hideaway design cell"
+        );
+    }
+
+    #[test]
+    fn enderbloom_grove_census_is_exact() {
+        let blocks = enderbloom_grove_blocks();
+        let count = |want: DesignBlock| blocks.iter().filter(|(_, b)| *b == want).count();
+        assert_eq!(count(DesignBlock::EndStoneBrick), DESIGN_BLOOM_ESB);
+        assert_eq!(count(DesignBlock::PurpurBlock), DESIGN_BLOOM_PURPUR);
+        assert_eq!(count(DesignBlock::PurpurPillar), DESIGN_BLOOM_PILLAR);
+        assert_eq!(count(DesignBlock::SeaLantern), DESIGN_BLOOM_LANTERN);
+        assert_eq!(count(DesignBlock::MagentaCandle), DESIGN_BLOOM_CANDLE);
+        assert_eq!(count(DesignBlock::AmethystBlock), DESIGN_BLOOM_AMETHYST);
+        assert_eq!(count(DesignBlock::BuddingAmethyst), DESIGN_BLOOM_BUDDING);
+        assert_eq!(count(DesignBlock::EndRod), DESIGN_BLOOM_RODS);
+        assert_eq!(count(DesignBlock::Chest), DESIGN_BLOOM_CHESTS);
+        // 56 + 21 + 8 + 1 + 4 + 1 + 4 + 2 + 1
+        assert_eq!(blocks.len(), 98);
+    }
+
+    #[test]
+    fn enderbloom_grove_fits_template_and_cells_are_unique() {
+        let blocks = enderbloom_grove_blocks();
+        for ((x, y, z), _) in &blocks {
+            assert!((0..ENDERBLOOM_TEMPLATE_SIZE[0]).contains(x), "x={x}");
+            assert!((0..ENDERBLOOM_TEMPLATE_SIZE[1]).contains(y), "y={y}");
+            assert!((0..ENDERBLOOM_TEMPLATE_SIZE[2]).contains(z), "z={z}");
+        }
+        assert!(
+            blocks.contains(&((4, 1, 7), DesignBlock::Chest)),
+            "chest on the grove floor"
+        );
+        let mut cells: Vec<(i32, i32, i32)> = blocks.iter().map(|(p, _)| *p).collect();
+        cells.sort_unstable();
+        cells.dedup();
+        assert_eq!(cells.len(), blocks.len(), "duplicate enderbloom cell");
     }
 
     #[test]
