@@ -516,7 +516,7 @@ for item in $ITEMS6; do
 done
 echo "astral_hideaway loot ids within table: $ITEMS6"
 
-echo "== enderbloom_grove leg: place mes:enderbloom_grove on the End island at 75 -75 (same run)"
+echo "== enderbloom_grove leg: place mes:enderbloom_grove on the End island at 40 -40 (same run)"
 # `/place structure` derives the start from the position's CHUNK (place.rs:
 # structure_start(structure, pos[0] >> 4, pos[2] >> 4)) and projects it to
 # WORLD_SURFACE_WG of the piece-centre column through the generator's
