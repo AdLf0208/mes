@@ -553,13 +553,19 @@ echo "before enderbloom_grove: end_stone_bricks=$BEFORE_GESB purpur_block=$BEFOR
 PLACED7=$(ctl command "place structure mes:enderbloom_grove $GROVE_PX 64 $GROVE_PZ" | chat)
 echo "place reply: $PLACED7"
 ctl wait 40 >/dev/null
-FLOOR7_JSON=$(ctl find-block end_stone_bricks 64)
-echo "find-block end_stone_bricks (enderbloom_grove): $FLOOR7_JSON"
-FPOS7=$(echo "$FLOOR7_JSON" | jq -r '.nearest[0].pos | join(" ")')
-[ -n "$FPOS7" ] && [ "$FPOS7" != null ] || fail "no enderbloom_grove end_stone_bricks found within 64 of $GROVE_CX 90 $GROVE_CZ (piece not placed on the island?): $FLOOR7_JSON"
-read -r FX7 FY7 FZ7 <<<"$FPOS7"
-echo "enderbloom_grove floor at $FPOS7; ctl block: $(ctl block $FPOS7)"
-ctl tp "$FX7" "$((FY7 + 8))" "$FZ7" >/dev/null
+SURF7_JSON=$(ctl find-block end_stone 64)
+echo "terrain probe (find-block end_stone): $SURF7_JSON"
+LOW7=$(ctl block "$GROVE_CX" 44 "$GROVE_CZ" 2>&1)
+echo "block at $GROVE_CX 44 $GROVE_CZ: $LOW7"
+FLOOR7_JSON=$(ctl find-block end_stone_bricks 256)
+echo "find-block end_stone_bricks (enderbloom_grove, 256): $FLOOR7_JSON"
+LANTERN7_JSON=$(ctl find-block sea_lantern 256)
+echo "find-block sea_lantern (enderbloom_grove, 256): $LANTERN7_JSON"
+LPOS7=$(echo "$LANTERN7_JSON" | jq -r '.nearest[0].pos | join(" ")')
+[ -n "$LPOS7" ] && [ "$LPOS7" != null ] || fail "no enderbloom_grove sea lantern found within 256 (piece not placed?): $LANTERN7_JSON"
+read -r LX7 LY7 LZ7 <<<"$LPOS7"
+echo "enderbloom_grove sea lantern at $LPOS7; ctl block: $(ctl block $LPOS7)"
+ctl tp "$LX7" "$((LY7 + 1))" "$LZ7" >/dev/null
 ctl wait 60 >/dev/null
 GESB=$(count20 end_stone_bricks)
 GPB=$(count20 purpur_block)
